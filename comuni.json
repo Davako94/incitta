@@ -108,7 +108,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012089",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "tradate",
@@ -197,7 +211,21 @@
     }
    ],
    "rifiuti_url": "https://www.sepriopatrimonio.it/it/pages/184-calendario",
-   "sito": "https://comune.tradate.va.it"
+   "sito": "https://comune.tradate.va.it",
+   "istat_code": "012127",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "agra",
@@ -286,7 +314,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012001",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "albizzate",
@@ -375,7 +417,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012002",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "angera",
@@ -464,7 +520,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012003",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "arcisate",
@@ -553,7 +623,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012004",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "arsago-seprio",
@@ -643,7 +727,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012005",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "azzate",
@@ -732,7 +830,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012006",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "azzio",
@@ -821,7 +933,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012007",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "barasso",
@@ -910,7 +1036,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012008",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "bardello-con-malgesso-e-bregano",
@@ -1005,7 +1145,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012144",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "bedero-valcuvia",
@@ -1095,7 +1249,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012010",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "besano",
@@ -1184,7 +1352,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012011",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "besnate",
@@ -1273,7 +1455,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012012",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "besozzo",
@@ -1362,7 +1558,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012013",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "biandronno",
@@ -1451,7 +1661,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012014",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "bisuschio",
@@ -1540,7 +1764,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012015",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "bodio-lomnago",
@@ -1630,7 +1868,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012016",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "brebbia",
@@ -1719,7 +1971,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012017",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "brenta",
@@ -1808,7 +2074,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012019",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "brezzo-di-bedero",
@@ -1898,7 +2178,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012020",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "brinzio",
@@ -1987,7 +2281,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012021",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "brissago-valtravaglia",
@@ -2077,7 +2385,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012022",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "brunello",
@@ -2166,7 +2488,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012023",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "brusimpiano",
@@ -2255,7 +2591,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012024",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "buguggiate",
@@ -2344,7 +2694,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012025",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "busto-arsizio",
@@ -2438,7 +2802,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012026",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "cadegliano-viconago",
@@ -2528,7 +2906,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012027",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "cadrezzate-con-osmate",
@@ -2622,7 +3014,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012143",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "cairate",
@@ -2711,7 +3117,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012029",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "cantello",
@@ -2800,7 +3220,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012030",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "caravate",
@@ -2889,7 +3323,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012031",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "cardano-al-campo",
@@ -2979,7 +3427,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012032",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "carnago",
@@ -3068,7 +3530,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012033",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "caronno-pertusella",
@@ -3158,7 +3634,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012034",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "caronno-varesino",
@@ -3248,7 +3738,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012035",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "casale-litta",
@@ -3338,7 +3842,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012036",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "casalzuigno",
@@ -3427,7 +3945,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012037",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "casciago",
@@ -3516,7 +4048,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012038",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "casorate-sempione",
@@ -3606,7 +4152,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012039",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "cassano-magnago",
@@ -3696,7 +4256,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012040",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "cassano-valcuvia",
@@ -3786,7 +4360,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012041",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "castellanza",
@@ -3875,7 +4463,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012042",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "castello-cabiaglio",
@@ -3965,7 +4567,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012043",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "castelseprio",
@@ -4054,7 +4670,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012044",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "castelveccana",
@@ -4143,7 +4773,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012045",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "castiglione-olona",
@@ -4233,7 +4877,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012046",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "castronno",
@@ -4322,7 +4980,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012047",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "cavaria-con-premezzo",
@@ -4416,7 +5088,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012048",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "cazzago-brabbia",
@@ -4506,7 +5192,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012049",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "cislago",
@@ -4595,7 +5295,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012050",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "cittiglio",
@@ -4684,7 +5398,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012051",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "clivio",
@@ -4773,7 +5501,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012052",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "cocquio-trevisago",
@@ -4867,7 +5609,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012053",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "comabbio",
@@ -4956,7 +5712,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012054",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "comerio",
@@ -5045,7 +5815,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012055",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "cremenaga",
@@ -5134,7 +5918,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012056",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "crosio-della-valle",
@@ -5224,7 +6022,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012057",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "cuasso-al-monte",
@@ -5314,7 +6126,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012058",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "cugliate-fabiasco",
@@ -5408,7 +6234,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012059",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "cunardo",
@@ -5497,7 +6337,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012060",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "curiglia-con-monteviasco",
@@ -5587,7 +6441,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012061",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "cuveglio",
@@ -5676,7 +6544,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012062",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "cuvio",
@@ -5765,7 +6647,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012063",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "daverio",
@@ -5854,7 +6750,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012064",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "dumenza",
@@ -5943,7 +6853,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012065",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "duno",
@@ -6032,7 +6956,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012066",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "fagnano-olona",
@@ -6122,7 +7060,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012067",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "ferno",
@@ -6211,7 +7163,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012068",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "ferrera-di-varese",
@@ -6301,7 +7267,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012069",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "gallarate",
@@ -6390,7 +7370,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012070",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "galliate-lombardo",
@@ -6480,7 +7474,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012071",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "gavirate",
@@ -6569,7 +7577,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012072",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "gazzada-schianno",
@@ -6663,7 +7685,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012073",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "gemonio",
@@ -6752,7 +7788,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012074",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "gerenzano",
@@ -6841,7 +7891,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012075",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "germignaga",
@@ -6930,7 +7994,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012076",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "golasecca",
@@ -7019,7 +8097,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012077",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "gorla-maggiore",
@@ -7109,7 +8201,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012078",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "gorla-minore",
@@ -7199,7 +8305,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012079",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "gornate-olona",
@@ -7289,7 +8409,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012080",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "grantola",
@@ -7378,7 +8512,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012081",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "inarzo",
@@ -7467,7 +8615,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012082",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "induno-olona",
@@ -7557,7 +8719,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012083",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "ispra",
@@ -7646,7 +8822,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012084",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "jerago-con-orago",
@@ -7740,7 +8930,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012085",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "lavena-ponte-tresa",
@@ -7831,7 +9035,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012086",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "laveno-mombello",
@@ -7925,7 +9143,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012087",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "leggiuno",
@@ -8014,7 +9246,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012088",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "lonate-pozzolo",
@@ -8104,7 +9350,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012090",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "lozza",
@@ -8193,7 +9453,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012091",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "luino",
@@ -8282,7 +9556,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012092",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "luvinate",
@@ -8371,7 +9659,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012093",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "maccagno-con-pino-e-veddasca",
@@ -8466,7 +9768,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012142",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "malnate",
@@ -8555,7 +9871,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012096",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "marchirolo",
@@ -8644,7 +9974,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012097",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "marnate",
@@ -8733,7 +10077,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012098",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "marzio",
@@ -8822,7 +10180,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012099",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "masciago-primo",
@@ -8912,7 +10284,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012100",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "mercallo",
@@ -9001,7 +10387,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012101",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "mesenzana",
@@ -9090,7 +10490,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012102",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "montegrino-valtravaglia",
@@ -9180,7 +10594,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012103",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "monvalle",
@@ -9269,7 +10697,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012104",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "morazzone",
@@ -9358,7 +10800,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012105",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "mornago",
@@ -9447,7 +10903,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012106",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "oggiona-con-santo-stefano",
@@ -9542,7 +11012,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012107",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "olgiate-olona",
@@ -9632,7 +11116,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012108",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "origgio",
@@ -9721,7 +11219,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012109",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "orino",
@@ -9810,7 +11322,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012110",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "porto-ceresio",
@@ -9900,7 +11426,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012113",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "porto-valtravaglia",
@@ -9990,7 +11530,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012114",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "rancio-valcuvia",
@@ -10080,7 +11634,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012115",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "ranco",
@@ -10169,7 +11737,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012116",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "saltrio",
@@ -10258,7 +11840,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012117",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "samarate",
@@ -10347,7 +11943,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012118",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "sangiano",
@@ -10436,7 +12046,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012141",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "saronno",
@@ -10525,7 +12149,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012119",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "sesto-calende",
@@ -10619,7 +12257,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012120",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "solbiate-arno",
@@ -10709,7 +12361,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012121",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "solbiate-olona",
@@ -10799,7 +12465,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012122",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "somma-lombardo",
@@ -10893,7 +12573,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012123",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "sumirago",
@@ -10982,7 +12676,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012124",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "taino",
@@ -11071,7 +12779,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012125",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "ternate",
@@ -11160,7 +12882,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012126",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "travedona-monate",
@@ -11250,7 +12986,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012128",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "tronzano-lago-maggiore",
@@ -11341,7 +13091,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012129",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "uboldo",
@@ -11430,7 +13194,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012130",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "valganna",
@@ -11519,7 +13297,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012131",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "varano-borghi",
@@ -11609,7 +13401,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012132",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "varese",
@@ -11698,7 +13504,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012133",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "vedano-olona",
@@ -11788,7 +13608,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012134",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "venegono-inferiore",
@@ -11878,7 +13712,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012136",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "venegono-superiore",
@@ -11968,7 +13816,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012137",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "vergiate",
@@ -12057,7 +13919,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012138",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "viggiu",
@@ -12146,7 +14022,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012139",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   },
   {
    "slug": "vizzola-ticino",
@@ -12236,7 +14126,21 @@
      ],
      "giorni": 60
     }
-   ]
+   ],
+   "istat_code": "012140",
+   "province_code": "012",
+   "province_name": "Varese",
+   "region_code": "03",
+   "region_name": "Lombardia",
+   "territorial_status": "active",
+   "previous_istat_code": null,
+   "valid_from": null,
+   "latitude": null,
+   "longitude": null,
+   "coordinates_source": null,
+   "coordinates_method": null,
+   "coordinates_status": "pending_official_point_verification",
+   "istat_source_id": "istat_municipal_codes_2026_02_21"
   }
  ]
 }
