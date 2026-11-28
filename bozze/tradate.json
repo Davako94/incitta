@@ -1,42 +1,42 @@
 [
- {
-  "titolo": "Rassegna cinematografica del mese di DICEMBRE",
-  "url": "https://comune.tradate.va.it/novita/notizia/rassegna-cinematografica-del-mese-di-dicembre/",
-  "fonte": "Comune di Tradate",
-  "trovata": "2026-11-28",
-  "data": "",
-  "stato": "ok",
-  "tipo": "ordinanze",
-  "riassunto": ""
- },
- {
-  "titolo": "Rassegna cinematografica del mese di NOVEMBRE",
-  "url": "https://comune.tradate.va.it/novita/notizia/copia-di-rassegna-cinematografica-del-mese-di-novembre/",
-  "fonte": "Comune di Tradate",
-  "trovata": "2026-11-28",
-  "data": "",
-  "stato": "ok",
-  "tipo": "ordinanze",
-  "riassunto": ""
- },
- {
-  "titolo": "Bando per l'erogazione di misure a favore di soggetti non autosufficienti e con disabilità (ex Misura B2) - anno 2026",
-  "url": "https://comune.tradate.va.it/novita/notizia/bando-per-lerogazione-di-buoni-sociali-a-favore-di-persone-anziane-non-autosufficienti-e-persone-con-disabilita-anno-2026/",
-  "fonte": "Comune di Tradate",
-  "trovata": "2026-11-28",
-  "data": "",
-  "stato": "ok",
-  "tipo": "bandi",
-  "riassunto": ""
- },
- {
-  "titolo": "Accendiamo il Natale",
-  "url": "https://comune.tradate.va.it/novita/notizia/accendiamo-il-natale-2/",
-  "fonte": "Comune di Tradate",
-  "trovata": "2026-11-28",
-  "data": "",
-  "stato": "ok",
-  "tipo": "ordinanze",
-  "riassunto": ""
- }
+  {
+    "titolo": "Rassegna cinematografica del mese di DICEMBRE",
+    "url": "https://comune.tradate.va.it/novita/notizia/rassegna-cinematografica-del-mese-di-dicembre/",
+    "fonte": "Comune di Tradate",
+    "trovata": "2026-11-28",
+    "data": "2026-11-25",
+    "stato": "ok",
+    "tipo": "ordinanze",
+    "riassunto": ""
+  },
+  {
+    "titolo": "Rassegna cinematografica del mese di NOVEMBRE",
+    "url": "https://comune.tradate.va.it/novita/notizia/copia-di-rassegna-cinematografica-del-mese-di-novembre/",
+    "fonte": "Comune di Tradate",
+    "trovata": "2026-11-28",
+    "data": "2026-10-29",
+    "stato": "ok",
+    "tipo": "ordinanze",
+    "riassunto": ""
+  },
+  {
+    "titolo": "Bando per l'erogazione di misure a favore di soggetti non autosufficienti e con disabilità (ex Misura B2) - anno 2026",
+    "url": "https://comune.tradate.va.it/novita/notizia/bando-per-lerogazione-di-buoni-sociali-a-favore-di-persone-anziane-non-autosufficienti-e-persone-con-disabilita-anno-2026/",
+    "fonte": "Comune di Tradate",
+    "trovata": "2026-11-28",
+    "data": "2026-10-26",
+    "stato": "ok",
+    "tipo": "bandi",
+    "riassunto": ""
+  },
+  {
+    "titolo": "Accendiamo il Natale",
+    "url": "https://comune.tradate.va.it/novita/notizia/accendiamo-il-natale-2/",
+    "fonte": "Comune di Tradate",
+    "trovata": "2026-11-28",
+    "data": "2026-11-21",
+    "stato": "ok",
+    "tipo": "ordinanze",
+    "riassunto": ""
+  }
 ]

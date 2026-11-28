@@ -3,6 +3,9 @@ const q=document.getElementById('q');
 const comune=document.getElementById('comune');
 const out=document.getElementById('risultati-ricerca');
 const status=document.getElementById('esito-ricerca');
+const params=new URLSearchParams(typeof window!=='undefined'?window.location.search:'');
+if(params.has('q'))q.value=params.get('q')||'';
+if(params.has('comune'))comune.value=params.get('comune')||'';
 const SLUG_RE=/^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const cleanText=(value,limit)=>typeof value==='string'
   ? value.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g,'').trim().slice(0,limit)
@@ -70,14 +73,15 @@ const dataReady=fetch('ricerca.json')
   .then(response=>{if(!response.ok)throw new Error('Ricerca non disponibile');return response.json();})
   .then(data=>{if(!Array.isArray(data))throw new Error('Indice di ricerca non valido');rows=data.map(normalizeRow).filter(Boolean);loaded=true;})
   .catch(()=>{rows=[];loaded=false;});
-form.addEventListener('submit',async event=>{
-  event.preventDefault();
+async function search(){
   await dataReady;
-  if(!loaded){status.textContent='Ricerca momentaneamente non disponibile.';render([]);return;}
+  if(!loaded){status.textContent='Ricerca momentaneamente non disponibile.';out.replaceChildren();return;}
   const term=q.value.trim().toLocaleLowerCase('it');
   const town=comune.value;
   const matches=rows.filter(row=>(!town||row.comuneSlug===town)&&
     (!term||row.titolo.toLocaleLowerCase('it').includes(term)||row.testo.toLocaleLowerCase('it').includes(term)));
   status.textContent=matches.length+' risultati';
   render(matches);
-});
+}
+form.addEventListener('submit',async event=>{event.preventDefault();await search();});
+if(params.has('q')||params.has('comune'))search();

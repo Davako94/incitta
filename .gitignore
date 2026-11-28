@@ -12,3 +12,6 @@ venv/
 # Operating-system metadata
 Thumbs.db
 .DS_Store
+# Supabase local development
+supabase/.temp/
+supabase/.branches/

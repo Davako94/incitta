@@ -56,7 +56,8 @@ class OutputSafetyTests(unittest.TestCase):
         self.assertNotIn("<img", rendered)
         self.assertNotIn('href="javascript:', rendered)
         self.assertIn("&lt;img", rendered)
-        self.assertIn("data non", rendered)
+        self.assertNotIn("data non", rendered)
+        self.assertNotIn("2026-02-31", rendered)
 
     def test_notice_renderer_escapes_type_title_and_summary(self):
         payload = '<svg onload="alert(1)">'

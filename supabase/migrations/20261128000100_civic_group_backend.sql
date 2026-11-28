@@ -80,7 +80,8 @@ create table public.reports (
   constraint reports_lat_lon_pair check ((latitude is null) = (longitude is null)),
   constraint reports_lat_range check (latitude is null or latitude between -90 and 90),
   constraint reports_lon_range check (longitude is null or longitude between -180 and 180),
-  constraint reports_approved_published check (moderation_status <> 'approved' or published_at is not null)
+  constraint reports_approved_published check (moderation_status <> 'approved' or published_at is not null),
+  constraint reports_demo_not_public check (not is_demo or moderation_status <> 'approved')
 );
 create index reports_public_feed_idx on public.reports(municipality_istat_code,created_at desc) where moderation_status='approved' and not is_demo;
 create index reports_author_idx on public.reports(author_user_id,created_at desc);
@@ -140,12 +141,40 @@ create trigger territorial_updated_at before update on public.territorial_units 
 create trigger reports_updated_at before update on public.reports for each row execute function private.set_updated_at();
 create trigger preferences_updated_at before update on public.notification_preferences for each row execute function private.set_updated_at();
 
+-- Serializza tutte le modifiche ai ruoli admin e protegge anche SQL diretto.
+create function private.guard_last_admin() returns trigger
+language plpgsql security definer set search_path = '' as $$
+declare v_remaining bigint;
+begin
+  if (tg_op='INSERT' and new.role='admin') or
+     (tg_op='DELETE' and old.role='admin') or
+     (tg_op='UPDATE' and (old.role='admin' or new.role='admin')) then
+    perform pg_catalog.pg_advisory_xact_lock(73618421, 1);
+  end if;
+  if tg_op='DELETE' and old.role='admin' then
+    select count(*) into v_remaining from public.user_roles ur
+      where ur.role='admin' and ur.user_id<>old.user_id;
+    if v_remaining=0 then raise exception 'cannot remove last administrator' using errcode='23514'; end if;
+    return old;
+  elsif tg_op='UPDATE' and old.role='admin' and new.role<>'admin' then
+    select count(*) into v_remaining from public.user_roles ur
+      where ur.role='admin' and ur.user_id<>old.user_id;
+    if v_remaining=0 then raise exception 'cannot remove last administrator' using errcode='23514'; end if;
+    return new;
+  end if;
+  if tg_op='DELETE' then return old; end if;
+  return new;
+end; $$;
+revoke all on function private.guard_last_admin() from public,anon,authenticated;
+create trigger user_roles_last_admin_guard before insert or update or delete on public.user_roles
+  for each row execute function private.guard_last_admin();
+
 create function private.has_any_role(p_roles public.app_role[]) returns boolean
 language sql stable security definer set search_path = '' as $$
   select exists(select 1 from public.user_roles ur where ur.user_id=(select auth.uid()) and ur.role=any(p_roles))
 $$;
-revoke all on function private.has_any_role(public.app_role[]) from public;
-grant execute on function private.has_any_role(public.app_role[]) to anon,authenticated;
+revoke all on function private.has_any_role(public.app_role[]) from public,anon,authenticated;
+grant execute on function private.has_any_role(public.app_role[]) to authenticated;
 create function private.create_profile_for_new_user() returns trigger
 language plpgsql security definer set search_path = '' as $$
 begin
@@ -161,7 +190,9 @@ language plpgsql security definer set search_path = '' as $$
 declare v_admins bigint;
 begin
   if not private.has_any_role(array['admin']::public.app_role[]) then raise exception 'admin role required' using errcode='42501'; end if;
+  if p_user_id is null or p_role is null or p_grant is null then raise exception 'role operation fields are required'; end if;
   if p_role='user' then raise exception 'base user role is assigned automatically'; end if;
+  if p_role='admin' then perform pg_catalog.pg_advisory_xact_lock(73618421, 1); end if;
   if p_grant then
     insert into public.user_roles(user_id,role,granted_by) values(p_user_id,p_role,(select auth.uid())) on conflict do nothing;
   else
@@ -179,9 +210,10 @@ declare v_report public.reports%rowtype;
 begin
   if not private.has_any_role(array['moderator','admin']::public.app_role[]) then raise exception 'moderator role required' using errcode='42501'; end if;
   if p_decision not in ('approved','rejected','changes_requested') then raise exception 'invalid moderation decision'; end if;
+  if p_decision is null then raise exception 'moderation decision required'; end if;
   if p_decision in ('rejected','changes_requested') and length(btrim(coalesce(p_reason,'')))<3 then raise exception 'reason required'; end if;
   select * into v_report from public.reports where id=p_report_id for update;
-  if not found or v_report.moderation_status not in ('pending','changes_requested') then raise exception 'report is not awaiting moderation'; end if;
+  if not found or v_report.is_demo or v_report.moderation_status not in ('pending','changes_requested') then raise exception 'report is not awaiting moderation'; end if;
   insert into public.moderation_actions(report_id,moderator_user_id,action,previous_moderation_status,new_moderation_status,reason)
     values(p_report_id,(select auth.uid()),p_decision::text::public.moderation_action_type,v_report.moderation_status,p_decision,nullif(btrim(p_reason),''));
   update public.reports set moderation_status=p_decision,
@@ -256,13 +288,27 @@ begin
 end; $$;
 create function public.confirm_report_attachment(p_attachment_id uuid) returns void
 language plpgsql security definer set search_path = '' as $$
-declare v_attachment public.report_attachments%rowtype; v_metadata jsonb;
+declare v_attachment public.report_attachments%rowtype; v_metadata jsonb; v_name text; v_size bigint; v_mime text; v_expected text;
 begin
   select * into v_attachment from public.report_attachments where id=p_attachment_id and owner_user_id=(select auth.uid()) and status='reserved' for update;
   if not found then raise exception 'attachment reservation not found'; end if;
-  select metadata into v_metadata from storage.objects where bucket_id='report-images' and name=v_attachment.storage_path;
+  if not exists(select 1 from public.reports r where r.id=v_attachment.report_id and r.author_user_id=(select auth.uid()) and r.moderation_status='pending') then raise exception 'owned pending report required'; end if;
+  v_expected:=v_attachment.owner_user_id::text||'/'||v_attachment.report_id::text||'/'||v_attachment.id::text||'.'||
+    case v_attachment.mime_type when 'image/jpeg' then 'jpg' when 'image/png' then 'png' when 'image/webp' then 'webp' else '' end;
+  if v_attachment.storage_path<>v_expected then raise exception 'reserved storage path mismatch'; end if;
+  select so.name,so.metadata into v_name,v_metadata from storage.objects so where so.bucket_id='report-images' and so.name=v_expected;
   if not found then raise exception 'uploaded object not found'; end if;
-  if coalesce((v_metadata->>'size')::bigint,0)>5242880 or coalesce(v_metadata->>'mimetype','')<>v_attachment.mime_type then raise exception 'file metadata mismatch'; end if;
+  if coalesce(jsonb_typeof(v_metadata),'')<>'object' or coalesce(jsonb_typeof(v_metadata->'size'),'') not in ('string','number')
+     or coalesce(v_metadata->>'size','') !~ '^[0-9]{1,10}$' or coalesce(jsonb_typeof(v_metadata->'mimetype'),'')<>'string' then
+    raise exception 'file metadata is missing or malformed';
+  end if;
+  begin v_size:=(v_metadata->>'size')::bigint;
+  exception when invalid_text_representation or numeric_value_out_of_range then raise exception 'invalid uploaded file size'; end;
+  v_mime:=v_metadata->>'mimetype';
+  if v_name<>v_expected or v_size<>v_attachment.byte_size or v_size not between 1 and 5242880
+     or v_attachment.mime_type not in ('image/jpeg','image/png','image/webp') or v_mime<>v_attachment.mime_type then
+    raise exception 'file metadata mismatch';
+  end if;
   update public.report_attachments set status='uploaded',uploaded_at=now() where id=p_attachment_id;
 end; $$;
 
@@ -332,8 +378,9 @@ revoke all on function public.reserve_report_attachment(uuid,text,integer) from 
 grant execute on function public.reserve_report_attachment(uuid,text,integer) to authenticated;
 revoke all on function public.confirm_report_attachment(uuid) from public,anon;
 grant execute on function public.confirm_report_attachment(uuid) to authenticated;
-revoke all on function private.can_upload_attachment(text,uuid),private.can_read_attachment(text,uuid) from public;
-grant execute on function private.can_upload_attachment(text,uuid),private.can_read_attachment(text,uuid) to anon,authenticated;
+revoke all on function private.can_upload_attachment(text,uuid),private.can_read_attachment(text,uuid) from public,anon,authenticated;
+grant execute on function private.can_upload_attachment(text,uuid) to authenticated;
+grant execute on function private.can_read_attachment(text,uuid) to anon,authenticated;
 
 insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types)
  values('report-images','report-images',false,5242880,array['image/jpeg','image/png','image/webp'])
@@ -348,3 +395,7 @@ create policy report_image_upload_reserved on storage.objects for insert to auth
  with check(bucket_id='report-images' and (select private.can_upload_attachment(name,auth.uid())));
 create policy report_image_read_approved_or_owner on storage.objects for select to anon,authenticated
  using(bucket_id='report-images' and storage.allow_only_operation('object.get_authenticated') and (select private.can_read_attachment(name,auth.uid())));
+create policy report_image_update_denied on storage.objects as restrictive for update to anon,authenticated
+ using(bucket_id<>'report-images') with check(bucket_id<>'report-images');
+create policy report_image_delete_denied on storage.objects as restrictive for delete to anon,authenticated
+ using(bucket_id<>'report-images');

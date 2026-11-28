@@ -71,6 +71,7 @@ const rows = [
 vm.runInNewContext(fs.readFileSync("sito/ricerca.js", "utf8"), {
   document,
   URL,
+  URLSearchParams,
   fetch: async () => ({ ok: true, json: async () => rows }),
 });
 
