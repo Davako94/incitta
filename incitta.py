@@ -473,6 +473,21 @@ def notizia(n, luogo=""):
 def elenco_news(nw):
     return '<ul class="elenco">' + "".join(notizia(n) for n in nw) + "</ul>" if nw else "<p>Nessuna notizia al momento.</p>"
 
+def pagina_gruppo(pre, home, nav, titolo, corpo, script=""):
+    return pagina(pre, home, titolo, "", nav, corpo + script)
+
+def dati_gruppo(cfg):
+    with open(os.path.join(BASE, "dati/gruppo/categorie.json"), encoding="utf-8") as f:
+        categorie = json.load(f)
+    with open(os.path.join(BASE, "dati/gruppo/esempi.json"), encoding="utf-8") as f:
+        esempi = json.load(f)
+    comuni = [{"istat_code": c["istat_code"], "name": c["nome"], "slug": c["slug"]}
+              for c in cfg if c.get("istat_code") and c.get("territorial_status") == "active"]
+    return {"schema_version": "1.0.0", "is_demo": True,
+            "notice": "Dati dimostrativi inventati: il feed non contiene segnalazioni reali.",
+            "categories": categorie, "municipalities": comuni,
+            "reports": esempi}
+
 def news_breve(nw):
     return f'<h2>Dalle testate locali</h2>{elenco_news(nw[:5])}<p><a href="news.html">Tutte le news</a></p>' if nw else ""
 
@@ -592,7 +607,7 @@ def genera():
     cfg = carica("comuni.json", {"comuni": []})["comuni"]
     valida_comuni(cfg)
     out = os.path.join(BASE, "sito"); os.makedirs(out, exist_ok=True)
-    for f in ("style.css", "logo.svg", "_headers"): shutil.copy(os.path.join(BASE, f), out)
+    for f in ("style.css", "logo.svg", "_headers", "gruppo.js"): shutil.copy(os.path.join(BASE, f), out)
     oggi = str(dt.date.today()); riepilogo = []
     for c in cfg:
         d = os.path.join(out, c["slug"]); os.makedirs(d, exist_ok=True)
@@ -608,7 +623,7 @@ def genera():
         eventi = sorted([a for a in ok if a["tipo"] == "eventi" and (a.get("data") or oggi) >= oggi], key=lambda a: a.get("data") or oggi)
         dm = dati_meteo(c) if c.get("fonti") or c["slug"] in ("lonate-ceppino", "tradate") else None
         nw = sorted(carica(f"news/{c['slug']}.json", []), key=lambda n: n.get("data") or n["trovata"], reverse=True)
-        voci = [("index.html", "Oggi"), ("meteo.html", "Meteo"), ("avvisi.html", "Avvisi"), ("eventi.html", "Eventi"), ("news.html", "Notizie"), ("rifiuti.html", "Rifiuti")]
+        voci = [("index.html", "Oggi"), ("meteo.html", "Meteo"), ("avvisi.html", "Avvisi"), ("eventi.html", "Eventi"), ("news.html", "Notizie"), ("rifiuti.html", "Rifiuti"), ("../gruppo.html", "GRUPPO")]
         def nav(cur): return [(h, t, h == cur) for h, t in voci]
         def scrivi(nome, titolo, corpo):
             open(os.path.join(d, nome), "w", encoding="utf-8").write(pagina("../", "../index.html", titolo, c["nome"], nav(nome), corpo))
@@ -624,10 +639,34 @@ def genera():
     corpo_comuni = ('<h1>Comuni della provincia di Varese</h1><p class="sottotitolo">Seleziona un comune per consultare avvisi, eventi, meteo, notizie locali e raccolta rifiuti.</p>'
         '<div class="ricerca-comuni"><label for="filtro-comuni">Filtra i comuni</label><input id="filtro-comuni" type="search" placeholder="Scrivi il nome del comune" autocomplete="off"><button id="azzera-filtro" class="azzera-filtro" type="button" aria-label="Mostra tutti i comuni">Mostra tutti</button><span id="conteggio-comuni" class="conteggio-comuni" aria-live="polite"></span></div>'
         '<div class="cartelli" id="elenco-comuni">' + "".join(cartello(r) for r in riepilogo) + '</div><p id="nessun-comune" class="nota" hidden>Nessun comune trovato. Controlla il nome e riprova.</p><script src="comuni.js"></script>')
-    open(os.path.join(out, "comuni.html"), "w", encoding="utf-8").write(pagina("", "index.html", "Comuni", "", [("comuni.html", "Comuni", True), ("ricerca.html", "Ricerca", False)], corpo_comuni))
+    nav_comuni = [("comuni.html", "Comuni", True), ("ricerca.html", "Ricerca", False), ("gruppo.html", "GRUPPO", False)]
+    open(os.path.join(out, "comuni.html"), "w", encoding="utf-8").write(pagina("", "index.html", "Comuni", "", nav_comuni, corpo_comuni))
     open(os.path.join(out, "comuni.js"), "w", encoding="utf-8").write("""(()=>{const input=document.getElementById('filtro-comuni'),reset=document.getElementById('azzera-filtro'),cards=[...document.querySelectorAll('#elenco-comuni .cartello')],count=document.getElementById('conteggio-comuni'),empty=document.getElementById('nessun-comune');const norm=s=>s.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLocaleLowerCase('it').trim();function filter(){const q=norm(input.value);let n=0;for(const card of cards){const show=norm(card.querySelector('.nome').textContent).includes(q);card.hidden=!show;if(show)n++}count.textContent=q?`${n} comuni trovati`:`${n} comuni`;empty.hidden=n!==0}input.addEventListener('input',filter);reset.addEventListener('click',()=>{input.value='';filter();input.focus()});filter()})();""")
-    open(os.path.join(out, "ricerca.html"), "w", encoding="utf-8").write(pagina("", "index.html", "Ricerca", "", [("comuni.html", "Comuni", False), ("ricerca.html", "Ricerca", True)], '<h1>Ricerca nel Varesotto</h1><p class="sottotitolo">Cerca avvisi, eventi e notizie per parola e comune.</p><form class="ricerca-generale" id="form-ricerca"><label for="q">Cosa stai cercando?</label><input id="q" type="search" placeholder="Es. incidente, ambulanza, TARI"><label for="comune">Comune</label><select id="comune"><option value="">Tutti i comuni</option>' + "".join(f'<option value="{c["slug"]}">{esc(c["nome"])}</option>' for c in cfg) + '</select><button class="home-cta" type="submit">Cerca <span aria-hidden="true">→</span></button></form><p id="esito-ricerca" class="fonte" aria-live="polite">Scrivi una parola o scegli un comune per iniziare.</p><div id="risultati-ricerca" class="elenco"></div><script src="ricerca.js"></script>'))
+    nav_ricerca = [("comuni.html", "Comuni", False), ("ricerca.html", "Ricerca", True), ("gruppo.html", "GRUPPO", False)]
+    open(os.path.join(out, "ricerca.html"), "w", encoding="utf-8").write(pagina("", "index.html", "Ricerca", "", nav_ricerca, '<h1>Ricerca nel Varesotto</h1><p class="sottotitolo">Cerca avvisi, eventi e notizie per parola e comune.</p><form class="ricerca-generale" id="form-ricerca"><label for="q">Cosa stai cercando?</label><input id="q" type="search" placeholder="Es. incidente, ambulanza, TARI"><label for="comune">Comune</label><select id="comune"><option value="">Tutti i comuni</option>' + "".join(f'<option value="{c["slug"]}">{esc(c["nome"])}</option>' for c in cfg) + '</select><button class="home-cta" type="submit">Cerca <span aria-hidden="true">→</span></button></form><p id="esito-ricerca" class="fonte" aria-live="polite">Scrivi una parola o scegli un comune per iniziare.</p><div id="risultati-ricerca" class="elenco"></div><script src="ricerca.js"></script>'))
     open(os.path.join(out, "ricerca.js"), "w", encoding="utf-8").write(RICERCA_JS)
+    gruppo = dati_gruppo(cfg)
+    open(os.path.join(out, "gruppo-data.json"), "w", encoding="utf-8").write(json.dumps(gruppo, ensure_ascii=False))
+    nav_gruppo = [("comuni.html", "Comuni", False), ("ricerca.html", "Ricerca", False), ("gruppo.html", "GRUPPO", True)]
+    avviso_demo = '<aside class="gruppo-demo" role="note"><strong>Anteprima dimostrativa</strong><span>Le segnalazioni mostrate sono esempi inventati. Il feed civico sarà attivato con account, backend e moderazione.</span></aside>'
+    corpo_gruppo = ('<section class="gruppo-hero"><span class="gruppo-kicker">LA BACHECA DEL TERRITORIO</span><h1>Il tuo comune, una voce alla volta.</h1><p class="sottotitolo">Condividi informazioni utili e segnalazioni civiche. Ogni contributo sarà verificato prima di diventare pubblico.</p><a class="home-cta" href="gruppo-invia.html">Prepara una segnalazione <span aria-hidden="true">→</span></a></section>'
+        + avviso_demo
+        + '<section class="gruppo-controlli" aria-label="Filtri del feed"><label for="gruppo-comune">Comune<select id="gruppo-comune"><option value="">Tutti i comuni</option></select></label><label for="gruppo-categoria">Categoria<select id="gruppo-categoria"><option value="">Tutte le categorie</option></select></label><label for="gruppo-ordine">Ordine<select id="gruppo-ordine"><option value="newest">Più recenti</option><option value="oldest">Meno recenti</option></select></label></section>'
+        + '<p id="gruppo-esito" class="fonte" aria-live="polite">Caricamento delle segnalazioni di esempio…</p><div id="gruppo-feed" class="gruppo-feed"></div><p id="gruppo-vuoto" class="nota" hidden>Nessuna segnalazione corrisponde ai filtri selezionati.</p>')
+    open(os.path.join(out, "gruppo.html"), "w", encoding="utf-8").write(pagina_gruppo("", "index.html", nav_gruppo, "GRUPPO · Bacheca civica", corpo_gruppo, '<script src="gruppo.js" defer></script>'))
+    corpo_dettaglio = '<a class="gruppo-torna" href="gruppo.html">← Torna alla bacheca</a><div id="gruppo-dettaglio"><p class="fonte" aria-live="polite">Caricamento segnalazione…</p></div><aside class="gruppo-avvertenza"><strong>Informazione importante</strong><p>Questa bacheca non sostituisce i servizi di emergenza o i canali ufficiali del Comune.</p></aside>'
+    open(os.path.join(out, "gruppo-dettaglio.html"), "w", encoding="utf-8").write(pagina_gruppo("", "index.html", nav_gruppo, "Dettaglio segnalazione · GRUPPO", corpo_dettaglio, '<script src="gruppo.js" defer></script>'))
+    corpo_invia = ('<a class="gruppo-torna" href="gruppo.html">← Torna alla bacheca</a><h1>Prepara una segnalazione</h1><p class="sottotitolo">Descrivi un fatto in modo chiaro e rispettoso. La posizione e le immagini sono facoltative.</p>'
+        '<aside class="gruppo-demo"><strong>Invio non ancora attivo</strong><span>Puoi controllare i campi del modulo, ma non puoi inviare o salvare la segnalazione. L’invio sarà attivato con account e backend.</span></aside>'
+        '<form id="gruppo-form" class="gruppo-form" novalidate><label for="segnalazione-titolo">Titolo <span>(8–100 caratteri)</span><input id="segnalazione-titolo" name="title" required minlength="8" maxlength="100" autocomplete="off"></label>'
+        '<label for="segnalazione-descrizione">Descrizione <span>(20–2000 caratteri)</span><textarea id="segnalazione-descrizione" name="description" required minlength="20" maxlength="2000" rows="6"></textarea></label>'
+        '<label for="segnalazione-comune">Comune<select id="segnalazione-comune" name="municipality_istat_code" required><option value="">Seleziona il comune</option></select></label>'
+        '<label for="segnalazione-categoria">Categoria<select id="segnalazione-categoria" name="category_id" required><option value="">Seleziona la categoria</option></select></label>'
+        '<fieldset><legend>Posizione facoltativa</legend><p class="fonte">Inserisci entrambe le coordinate decimali, se le conosci.</p><div class="gruppo-coordinate"><label for="segnalazione-lat">Latitudine<input id="segnalazione-lat" name="latitude" type="number" min="-90" max="90" step="any" inputmode="decimal"></label><label for="segnalazione-lon">Longitudine<input id="segnalazione-lon" name="longitude" type="number" min="-180" max="180" step="any" inputmode="decimal"></label></div></fieldset>'
+        '<label for="segnalazione-immagini">Immagini facoltative <span>(fino a 3 file, JPEG/PNG/WebP, massimo 5 MB ciascuno)</span><input id="segnalazione-immagini" name="images" type="file" accept="image/jpeg,image/png,image/webp" multiple></label><p id="gruppo-file-esito" class="fonte" aria-live="polite">Le immagini non vengono caricate o conservate in questa anteprima.</p>'
+        '<p class="gruppo-consenso">Non inserire nomi, recapiti, targhe o altri dati personali. Non impostare stati o decisioni: la revisione spetta a moderatori autorizzati. La segnalazione sarà pubblicata solo dopo la verifica.</p>'
+        '<button class="home-cta" type="submit">Controlla i campi</button><p id="gruppo-form-esito" class="gruppo-form-esito" role="status" aria-live="polite"></p></form>')
+    open(os.path.join(out, "gruppo-invia.html"), "w", encoding="utf-8").write(pagina_gruppo("", "index.html", nav_gruppo, "Invia segnalazione · GRUPPO", corpo_invia, '<script src="gruppo.js" defer></script>'))
     indice=[]
     for r in riepilogo:
         c=r["c"]
@@ -654,7 +693,7 @@ def genera():
             open(os.path.join(d,"news.html"),"w",encoding="utf-8").write(pagina("../","../index.html","Notizie",c["nome"],nav_comune,"<h1>Notizie locali</h1><p>Nessuna notizia al momento.</p>"))
         if not os.path.exists(os.path.join(d,"rifiuti.html")):
             open(os.path.join(d,"rifiuti.html"),"w",encoding="utf-8").write(pagina_rifiuti("../","../index.html",c["nome"],nav_comune,c["rifiuti_url"]))
-    open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(pagina("", "index.html", "InCittà – notizie e servizi locali", "", [("comuni.html", "Comuni", False), ("ricerca.html", "Ricerca", False)], home(riepilogo)))
+    open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(pagina("", "index.html", "InCittà – notizie e servizi locali", "", [("comuni.html", "Comuni", False), ("ricerca.html", "Ricerca", False), ("gruppo.html", "GRUPPO", False)], home(riepilogo)))
     pagine_legali(out)
     print("Sito generato in", out)
 

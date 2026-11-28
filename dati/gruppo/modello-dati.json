@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0.0",
+  "status": "design_only",
+  "description": "Modello predisposto per la futura integrazione Supabase. Non esiste un backend, un account o una moderazione attivi.",
+  "identity": {
+    "municipality_fk": "territorial_units.istat_code",
+    "report_id": "uuid",
+    "category_id": "stable text key from group_categories.id"
+  },
+  "tables": {
+    "group_categories": {
+      "primary_key": "id",
+      "fields": {
+        "id": "text, stable slug",
+        "name": "text, max 80",
+        "icon": "text, optional decorative symbol",
+        "is_active": "boolean"
+      },
+      "seed_source": "dati/gruppo/categorie.json"
+    },
+    "group_reports": {
+      "primary_key": "id UUID",
+      "fields": {
+        "id": "uuid",
+        "title": "text, required, 8..100 characters",
+        "description": "text, required, 20..2000 characters",
+        "municipality_istat_code": "text, required FK to territorial_units.istat_code",
+        "category_id": "text, required FK to group_categories.id",
+        "created_at": "timestamptz, server assigned",
+        "updated_at": "timestamptz, server maintained",
+        "moderation_status": "text CHECK pending|approved|rejected|changes_requested; server assigned",
+        "operational_status": "text CHECK active|resolved|archived; moderator/server controlled",
+        "author_user_id": "uuid FK auth.users.id, private and never selected in public view",
+        "important": "boolean, moderator controlled",
+        "latitude": "double precision nullable, range -90..90",
+        "longitude": "double precision nullable, range -180..180",
+        "moderation_reason": "text nullable, private to author and moderators",
+        "is_demo": "boolean, true only for local illustrative fixtures"
+      },
+      "submission_allowlist": ["title", "description", "municipality_istat_code", "category_id", "latitude", "longitude"],
+      "server_owned_fields": ["id", "created_at", "updated_at", "moderation_status", "operational_status", "author_user_id", "important", "moderation_reason"]
+    },
+    "group_report_images": {
+      "primary_key": "id UUID",
+      "fields": {
+        "id": "uuid",
+        "report_id": "uuid FK group_reports.id",
+        "storage_key": "text, private bucket key; no public URL before approval",
+        "media_type": "text allowlist image/jpeg,image/png,image/webp",
+        "size_bytes": "integer, positive and <= 5242880",
+        "position": "smallint, 0..2"
+      }
+    },
+    "group_moderation_decisions": {
+      "primary_key": "id UUID",
+      "fields": {
+        "id": "uuid",
+        "report_id": "uuid FK group_reports.id",
+        "moderator_user_id": "uuid FK auth.users.id",
+        "decision": "text CHECK approved|rejected|changes_requested",
+        "reason": "text required for rejected or changes_requested",
+        "created_at": "timestamptz, server assigned"
+      },
+      "append_only": true
+    }
+  },
+  "workflow": [
+    {"from": "submission", "to": "pending", "actor": "server", "public": false},
+    {"from": "pending", "to": "approved", "actor": "authorized_moderator", "public": true},
+    {"from": "pending", "to": "rejected", "actor": "authorized_moderator", "public": false},
+    {"from": "pending", "to": "changes_requested", "actor": "authorized_moderator", "public": false},
+    {"from": "changes_requested", "to": "pending", "actor": "report_author_via_server", "public": false}
+  ],
+  "public_view": {
+    "name": "public_group_reports",
+    "predicate": "moderation_status = 'approved' AND is_demo = false",
+    "exclude_fields": ["author_user_id", "moderation_reason", "moderator_user_id", "storage_key"]
+  },
+  "authorization_plan": {
+    "public_read": "approved, non-demo reports only; pending/rejected/changes_requested never public",
+    "insert": "authenticated users through server-side function; moderation_status is forced to pending",
+    "moderation": "moderator role only through audited server-side operation; append decision before changing current status",
+    "author_edit": "only own report when changes_requested, routed back to pending by server",
+    "operational_status": "not writable by ordinary authors",
+    "images": "private storage, server-side MIME/size/count validation, strip EXIF before publication"
+  },
+  "future_indexes": [
+    "group_reports(municipality_istat_code, created_at DESC)",
+    "group_reports(category_id, created_at DESC)",
+    "group_reports(moderation_status, created_at)",
+    "group_moderation_decisions(report_id, created_at DESC)"
+  ],
+  "notes": [
+    "This is a schema design only. No Supabase project, migrations, authentication, storage, RLS policies, or moderation functions are active.",
+    "The browser checks improve form usability but are not a security boundary. Repeat all validation and authorization on the server.",
+    "Example records are fixtures only, explicitly marked is_demo=true; do not import them as real reports."
+  ]
+}

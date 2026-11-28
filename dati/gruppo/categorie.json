@@ -1,0 +1,47 @@
+[
+  {
+    "id": "traffic",
+    "name": "Viabilità e traffico",
+    "icon": "↗"
+  },
+  {
+    "id": "hazard",
+    "name": "Incidenti e pericoli",
+    "icon": "!"
+  },
+  {
+    "id": "roadworks",
+    "name": "Lavori stradali",
+    "icon": "⚒"
+  },
+  {
+    "id": "weather",
+    "name": "Allagamenti e maltempo",
+    "icon": "☂"
+  },
+  {
+    "id": "power",
+    "name": "Interruzioni di corrente",
+    "icon": "ϟ"
+  },
+  {
+    "id": "utilities",
+    "name": "Acqua e servizi pubblici",
+    "icon": "≈"
+  },
+  {
+    "id": "waste",
+    "name": "Rifiuti e degrado",
+    "icon": "♻"
+  },
+  {
+    "id": "safety",
+    "name": "Sicurezza",
+    "icon": "＋"
+  },
+  {
+    "id": "other",
+    "name": "Altro",
+    "icon": "•"
+  }
+]
