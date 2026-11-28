@@ -20,6 +20,152 @@ GIORNI = ["lun","mar","mer","gio","ven","sab","dom"]
 TIPI = {"viabilita":"Viabilità","lavori":"Lavori","ordinanze":"Ordinanze","eventi":"Eventi","bandi":"Bandi"}
 CUR = ' aria-current="page"'
 esc = html.escape
+
+MAX_URL_LENGTH = 2048
+MAX_SEARCH_TITLE = 500
+MAX_SEARCH_TEXT = 5000
+_SLUG_RE = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
+
+def testo_campo(valore, limite):
+    """Restituisce testo semplice e limitato, mai markup HTML."""
+    if not isinstance(valore, str): return ""
+    valore = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]", "", valore)
+    return valore.strip()[:limite]
+
+def slug_sicuro(valore):
+    return isinstance(valore, str) and len(valore) <= 80 and _SLUG_RE.fullmatch(valore) is not None
+
+def url_http_sicuro(valore):
+    """Consente link assoluti HTTP(S), escludendo schemi attivi e URL ambigui."""
+    if not isinstance(valore, str) or len(valore) > MAX_URL_LENGTH:
+        return ""
+    if any(ord(ch) <= 0x20 or ord(ch) == 0x7f or ch == "\\" for ch in valore):
+        return ""
+    try:
+        parsed = urllib.parse.urlsplit(valore)
+        host = parsed.hostname
+        parsed.port  # forza la validazione del numero di porta
+    except ValueError:
+        return ""
+    if (parsed.scheme.lower() not in ("http", "https") or not host
+            or parsed.username is not None or parsed.password is not None):
+        return ""
+    return valore
+
+def data_iso_sicura(valore):
+    if not isinstance(valore, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", valore):
+        return ""
+    try:
+        dt.date.fromisoformat(valore)
+    except ValueError:
+        return ""
+    return valore
+
+def valida_comuni(cfg):
+    if not isinstance(cfg, list):
+        raise ValueError("comuni.json deve contenere un elenco di comuni")
+    slugs = [c.get("slug") for c in cfg if isinstance(c, dict)]
+    if len(slugs) != len(cfg) or any(not slug_sicuro(s) for s in slugs):
+        raise ValueError("comuni.json contiene un comune o uno slug non valido")
+    if len(set(slugs)) != len(slugs):
+        raise ValueError("comuni.json contiene slug duplicati")
+    if any(not testo_campo(c.get("nome"), 120) for c in cfg):
+        raise ValueError("comuni.json contiene un nome comune non valido")
+
+def voce_ricerca(comune, slug, tipo, titolo, testo, url):
+    slug = testo_campo(slug, 80)
+    comune = testo_campo(comune, 120)
+    tipo = testo_campo(tipo, 100)
+    titolo = testo_campo(titolo, MAX_SEARCH_TITLE)
+    testo = testo_campo(testo, MAX_SEARCH_TEXT)
+    if not slug_sicuro(slug) or not comune or not tipo or not titolo:
+        return None
+    return {"comune": comune, "comuneSlug": slug, "tipo": tipo,
+            "titolo": titolo, "testo": testo, "url": url_http_sicuro(url)}
+
+RICERCA_JS = r'''const form=document.getElementById('form-ricerca');
+const q=document.getElementById('q');
+const comune=document.getElementById('comune');
+const out=document.getElementById('risultati-ricerca');
+const status=document.getElementById('esito-ricerca');
+const SLUG_RE=/^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const cleanText=(value,limit)=>typeof value==='string'
+  ? value.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g,'').trim().slice(0,limit)
+  : '';
+function safeUrl(value){
+  if(typeof value!=='string'||value.length>2048||/[\u0000-\u0020\u007f\\]/.test(value))return '';
+  try{
+    const url=new URL(value);
+    if(!['http:','https:'].includes(url.protocol)||!url.hostname||url.username||url.password)return '';
+    return url.href;
+  }catch{return '';}
+}
+function normalizeRow(value){
+  if(!value||typeof value!=='object'||Array.isArray(value))return null;
+  const row={
+    comune:cleanText(value.comune,120),
+    comuneSlug:cleanText(value.comuneSlug,80),
+    tipo:cleanText(value.tipo,100),
+    titolo:cleanText(value.titolo,500),
+    testo:cleanText(value.testo,5000),
+    url:safeUrl(value.url)
+  };
+  if(!row.comune||!SLUG_RE.test(row.comuneSlug)||!row.tipo||!row.titolo)return null;
+  return row;
+}
+function resultCard(row){
+  const article=document.createElement('article');
+  article.className='avviso news';
+  const body=document.createElement('div');
+  const heading=document.createElement('h3');
+  if(row.url){
+    const link=document.createElement('a');
+    link.href=row.url;
+    link.rel='noopener noreferrer';
+    link.textContent=row.titolo;
+    heading.appendChild(link);
+  }else{
+    heading.textContent=row.titolo;
+  }
+  const meta=document.createElement('div');
+  meta.className='meta';
+  for(const value of [row.comune,row.tipo]){
+    const item=document.createElement('span');
+    item.textContent=value;
+    meta.appendChild(item);
+  }
+  body.append(heading,meta);
+  article.appendChild(body);
+  return article;
+}
+function render(matches){
+  const fragment=document.createDocumentFragment();
+  if(matches.length){
+    matches.forEach(row=>fragment.appendChild(resultCard(row)));
+  }else{
+    const message=document.createElement('p');
+    message.textContent='Nessun risultato. Prova un altro termine o comune.';
+    fragment.appendChild(message);
+  }
+  out.replaceChildren(fragment);
+}
+let rows=[];
+let loaded=false;
+const dataReady=fetch('ricerca.json')
+  .then(response=>{if(!response.ok)throw new Error('Ricerca non disponibile');return response.json();})
+  .then(data=>{if(!Array.isArray(data))throw new Error('Indice di ricerca non valido');rows=data.map(normalizeRow).filter(Boolean);loaded=true;})
+  .catch(()=>{rows=[];loaded=false;});
+form.addEventListener('submit',async event=>{
+  event.preventDefault();
+  await dataReady;
+  if(!loaded){status.textContent='Ricerca momentaneamente non disponibile.';out.replaceChildren();return;}
+  const term=q.value.trim().toLocaleLowerCase('it');
+  const town=comune.value;
+  const matches=rows.filter(row=>(!town||row.comuneSlug===town)&&
+    (!term||row.titolo.toLocaleLowerCase('it').includes(term)||row.testo.toLocaleLowerCase('it').includes(term)));
+  status.textContent=matches.length+' risultati';
+  render(matches);
+});'''
 from meteo import dati_meteo, riquadro_meteo, pagina_meteo, icona, tipo as tipo_meteo, DESC as DESC_METEO
 
 def carica(nome, default):
@@ -35,6 +181,8 @@ _CACHE_ROBOTS = {}
 _CACHE_LOCK = Lock()
 
 def scarica(url):
+    url = url_http_sicuro(url)
+    if not url: raise ValueError("È consentito scaricare solo URL HTTP o HTTPS validi")
     with _CACHE_LOCK:
         if url in _CACHE_HTTP: return _CACHE_HTTP[url]
     u = urllib.parse.urlparse(url); origine = f"{u.scheme}://{u.netloc}"
@@ -95,6 +243,7 @@ def gotify(msg):
         urllib.request.urlopen(urllib.request.Request(f"{u}/message?token={k}", d, {"Content-Type": "application/json"}), timeout=10)
 
 def scopri(slug, url=None):
+    if not slug_sicuro(slug): raise ValueError("Slug comune non valido")
     c = next(c for c in carica("comuni.json", {"comuni": []})["comuni"] if c["slug"] == slug)
     u0 = url or c["sito"]; pagina = scarica(u0)
     print("Feed trovati:", trova_feed(pagina, u0) or "nessuno")
@@ -140,9 +289,11 @@ def corrisponde(testo, parole, parole_tutte=None):
     return not parole or any(contiene_parola(p) for p in parole)
 
 def mail_segnala():
-    return carica("sito.json", {}).get("email", "info@esempio.it")
+    email = testo_campo(carica("sito.json", {}).get("email", "info@esempio.it"), 254)
+    return email if re.fullmatch(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,63}", email) else ""
 
 def contenuti(slug):
+    if not slug_sicuro(slug): raise ValueError("Slug comune non valido")
     voci = []; base = os.path.join(BASE, "contenuti", slug)
     for cartella, tipo_def in (("avvisi", "ordinanze"), ("eventi", "eventi")):
         p = os.path.join(base, cartella)
@@ -195,7 +346,9 @@ def raccogli_istituzionali(f):
             links = Link(); links.feed(pagina)
             possibili = []
             for titolo, href in links.out:
-                u = urllib.parse.urljoin(pagina_url, href).split("#", 1)[0]
+                u = url_http_sicuro(urllib.parse.urljoin(pagina_url, href).split("#", 1)[0])
+                titolo = testo_campo(titolo, MAX_SEARCH_TITLE)
+                if not u or not titolo: continue
                 path_articolo = urllib.parse.urlparse(u).path.lower().rstrip("/")
                 if (u in viste or u == pagina_url or len(titolo) < 14 or len(titolo) > 220
                     or u.startswith(("mailto:", "tel:")) or not path_articolo): continue
@@ -223,6 +376,8 @@ def raccogli_istituzionali(f):
     return results
 
 def raccogli_comune(c):
+    if not isinstance(c, dict) or not slug_sicuro(c.get("slug")):
+        raise ValueError("Configurazione comune non valida")
     nuove = 0
     nome = f"bozze/{c['slug']}.json"; bozze = carica(nome, []); indicizza = {b["url"]: b for b in bozze}
     noti = set(indicizza)
@@ -242,11 +397,14 @@ def raccogli_comune(c):
                     p = Link(); p.feed(scarica(f["url"])); elementi = [(t, urllib.parse.urljoin(f["url"], h), "") for t, h in p.out]
                 limite = str(dt.date.today() - dt.timedelta(days=f.get("giorni", 60))); n = 0
                 for t, u, d in elementi:
+                    t = testo_campo(t, MAX_SEARCH_TITLE)
+                    u = url_http_sicuro(u)
+                    if not t or not u: continue
                     u = u.split("?")[0]; m = re.search(r"/(\d{5,7})/", u)
                     if not (len(t) > 25 and re.search(f.get("contiene", ""), u) and corrisponde(t, f.get("parole"), f.get("parole_tutte")) and u not in notinews and (not f.get("id_min") or (m and int(m.group(1)) >= f["id_min"]))): continue
-                    d = d or data_articolo(u)
+                    d = data_iso_sicura(d) or data_iso_sicura(data_articolo(u))
                     if d and d < limite: continue
-                    news.append({"titolo": t, "url": u, "fonte": f["nome"], "trovata": str(dt.date.today()), "data": d}); notinews.add(u); n += 1
+                    news.append({"titolo": t, "url": u, "fonte": testo_campo(f.get("nome"), 120), "trovata": str(dt.date.today()), "data": d}); notinews.add(u); n += 1
                 print(c["nome"], f["nome"], ":", n, "titoli nuovi", flush=True); continue
             if f.get("tipo") == "telegram":
                 voci = [(t.split("\n")[0][:140], t, u, d) for t, u, d in leggi_telegram(scarica(f["url"]))]
@@ -258,8 +416,13 @@ def raccogli_comune(c):
         except Exception as e:
             print("ERRORE", c["slug"], f.get("url", f.get("feed", "")), e, flush=True); continue
         for titolo, testo, u, d in voci:
+            titolo = testo_campo(titolo, MAX_SEARCH_TITLE)
+            testo = testo_campo(testo, MAX_SEARCH_TEXT)
+            u = url_http_sicuro(u)
+            d = data_iso_sicura(d)
+            if not titolo or not u: continue
             if u and u not in noti and corrisponde(testo, f.get("parole")):
-                voce = {"titolo": titolo, "url": u, "fonte": f["nome"], "trovata": d or str(dt.date.today()),
+                voce = {"titolo": titolo, "url": u, "fonte": testo_campo(f.get("nome"), 120), "trovata": d or str(dt.date.today()),
                         "stato": "da_rivedere", "tipo": indovina_tipo(testo), "data": "", "riassunto": ""}
                 bozze.append(voce); indicizza[u] = voce
                 noti.add(u); nuove += 1
@@ -270,6 +433,7 @@ def raccogli_comune(c):
 
 def raccogli():
     comuni = carica("comuni.json", {"comuni": []})["comuni"]
+    valida_comuni(comuni)
     # Concurrent per commune so all local editions finish in a practical time.
     with ThreadPoolExecutor(max_workers=12) as pool:
         nuove = sum(pool.map(raccogli_comune, comuni))
@@ -294,12 +458,17 @@ def data_articolo(url):
     return ""
 
 def notizia(n, luogo=""):
-    d = n.get("data"); mese = MESI[int(d[5:7]) - 1] if d else ""
+    d = data_iso_sicura(n.get("data")); mese = MESI[int(d[5:7]) - 1] if d else ""
     blocco_data = f'<div class="data"><b>{d[8:10]}</b><span>{mese}<br>{d[:4]}</span></div>' if d else '<div class="data"><span>data non<br>disponibile</span></div>'
     pub = f'<span>Pubblicato il {d[8:10]} {mese} {d[:4]}</span>' if d else ""
-    lg = f'<span>{esc(luogo)}</span>' if luogo else ""
-    return (f'<li class="avviso news">{blocco_data}<div><h3><a href="{esc(n["url"])}" target="_blank" rel="noopener noreferrer">{esc(n["titolo"])}</a></h3>'
-            f'<div class="meta"><span class="tipo">{esc(n["fonte"])}</span>{pub}{lg}<a href="{esc(n["url"])}" target="_blank" rel="noopener noreferrer">Leggi su {esc(n["fonte"])}</a></div></div></li>')
+    titolo = esc(testo_campo(n.get("titolo"), MAX_SEARCH_TITLE))
+    fonte = esc(testo_campo(n.get("fonte"), 120))
+    href = url_http_sicuro(n.get("url"))
+    titolo_html = f'<a href="{esc(href)}" target="_blank" rel="noopener noreferrer">{titolo}</a>' if href else titolo
+    leggi = f'<a href="{esc(href)}" target="_blank" rel="noopener noreferrer">Leggi su {fonte}</a>' if href else ""
+    lg = f'<span>{esc(testo_campo(luogo, 120))}</span>' if luogo else ""
+    return (f'<li class="avviso news">{blocco_data}<div><h3>{titolo_html}</h3>'
+            f'<div class="meta"><span class="tipo">{fonte}</span>{pub}{lg}{leggi}</div></div></li>')
 
 def elenco_news(nw):
     return '<ul class="elenco">' + "".join(notizia(n) for n in nw) + "</ul>" if nw else "<p>Nessuna notizia al momento.</p>"
@@ -314,27 +483,35 @@ def pagina(pre, home, titolo, luogo, nav, corpo):
 <html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(titolo)} | InCittà</title><link rel="icon" href="{pre}logo.svg" type="image/svg+xml"><link rel="stylesheet" href="{pre}style.css"></head><body><a class="salta" href="#contenuto">Vai al contenuto</a>
 <header class="testata"><div class="barra"><a class="marchio" href="{home}"><img src="{pre}logo.svg" alt="">InCittà{lg}</a><nav aria-label="Principale">{n}</nav></div></header>
 <main id="contenuto">{corpo}</main>
-<footer class="piede"><div><p>InCittà è un servizio informativo indipendente e non è una testata giornalistica registrata. Riassumiamo avvisi pubblicati da enti e associazioni e rimandiamo sempre alla fonte originale.</p><p><a href="{pre}privacy.html">Privacy</a> &nbsp; <a href="{pre}cookie.html">Cookie</a> &nbsp; <a href="mailto:{mail_segnala()}">Segnala una correzione</a></p></div></footer></body></html>'''
+<footer class="piede"><div><p>InCittà è un servizio informativo indipendente e non è una testata giornalistica registrata. Riassumiamo avvisi pubblicati da enti e associazioni e rimandiamo sempre alla fonte originale.</p><p><a href="{pre}privacy.html">Privacy</a> &nbsp; <a href="{pre}cookie.html">Cookie</a> &nbsp; <a href="mailto:{esc(mail_segnala())}">Segnala una correzione</a></p></div></footer></body></html>'''
 
 def scheda(a):
-    stamp = a.get("data") or ("" if a.get("fonte", "").startswith("Comune di ") else a.get("trovata", ""))
+    fonte = testo_campo(a.get("fonte"), 120)
+    stamp = data_iso_sicura(a.get("data")) or ("" if fonte.startswith("Comune di ") else data_iso_sicura(a.get("trovata")))
     if stamp:
         y, m, g = stamp.split("-"); data_html = f'<div class="data"><b>{g}</b><span>{MESI[int(m)-1]}</span></div>'
     else: data_html = '<div class="data"><span>data non<br>disponibile</span></div>'
-    return (f'<li class="avviso {esc(a["tipo"])}">{data_html}<div>'
-            f'<h3>{esc(a["titolo"])}</h3><p>{esc(a["riassunto"])}</p><div class="meta"><span class="tipo">{TIPI.get(a["tipo"], a["tipo"])}</span>'
-            f'<span>Fonte: {esc(a["fonte"])}</span><a href="{esc(a["url"])}" rel="noopener">Apri l’originale</a></div></div></li>')
+    tipo = testo_campo(a.get("tipo"), 80)
+    tipo_css = re.sub(r"[^a-z0-9_-]+", "-", tipo.lower())[:48] or "avviso"
+    tipo_label = esc(testo_campo(TIPI.get(tipo, tipo or "Avviso"), 80))
+    titolo = esc(testo_campo(a.get("titolo"), MAX_SEARCH_TITLE))
+    riassunto = esc(testo_campo(a.get("riassunto"), MAX_SEARCH_TEXT))
+    href = url_http_sicuro(a.get("url"))
+    link = f'<a href="{esc(href)}" rel="noopener noreferrer">Apri l’originale</a>' if href else ""
+    return (f'<li class="avviso {esc(tipo_css)}">{data_html}<div>'
+            f'<h3>{titolo}</h3><p>{riassunto}</p><div class="meta"><span class="tipo">{tipo_label}</span>'
+            f'<span>Fonte: {esc(fonte)}</span>{link}</div></div></li>')
 
 def elenco(voci):
     return '<ul class="elenco">' + "".join(scheda(a) for a in voci) + "</ul>" if voci else "<p>Nessun avviso al momento.</p>"
 
 def link_portale_comune(c, argomento):
-    u = c.get("sito")
+    u = url_http_sicuro(c.get("sito"))
     return (f'<p class="fonte">Per l’elenco completo, <a href="{esc(u)}" target="_blank" rel="noopener noreferrer">consulta {argomento} sul sito ufficiale del Comune</a>.</p>'
             if u else "")
 
 def rifiuti_link(c):
-    u = c.get("rifiuti_url")
+    u = url_http_sicuro(c.get("rifiuti_url"))
     if not u: return ""
     cerca = u.startswith("https://www.google.com/search?")
     label = "Cerca il servizio rifiuti" if cerca else "Calendario rifiuti"
@@ -343,6 +520,10 @@ def rifiuti_link(c):
             f'<p class="fonte">{fonte}</p></section>')
 
 def pagina_rifiuti(pre, home, luogo, nav, url):
+    url = url_http_sicuro(url)
+    if not url:
+        return pagina(pre, home, "Raccolta rifiuti", luogo, nav,
+                      f'<h1>Raccolta rifiuti</h1><p class="sottotitolo">Calendario e informazioni del servizio ufficiale per {esc(testo_campo(luogo, 120))}.</p><p>Collegamento al servizio non disponibile.</p>')
     cerca = url.startswith("https://www.google.com/search?")
     label = "Cerca le informazioni ufficiali" if cerca else "Apri calendario e servizio rifiuti"
     fonte = "La ricerca mostra i risultati del sito istituzionale del Comune." if cerca else "Il collegamento apre il sito del Comune o del gestore del servizio."
@@ -352,6 +533,15 @@ def pagina_rifiuti(pre, home, luogo, nav, url):
     return pagina(pre, home, "Raccolta rifiuti", luogo, nav, corpo)
 
 def aggiungi(slug, url, titolo, tipo="", fonte="Facebook del Comune"):
+    if not slug_sicuro(slug): raise ValueError("Slug comune non valido")
+    cfg = carica("comuni.json", {"comuni": []}).get("comuni", [])
+    valida_comuni(cfg)
+    if slug not in {c["slug"] for c in cfg}: raise ValueError("Comune non presente in comuni.json")
+    url = url_http_sicuro(url)
+    titolo = testo_campo(titolo, MAX_SEARCH_TITLE)
+    if not url or not titolo: raise ValueError("Titolo o URL non valido")
+    tipo = testo_campo(tipo, 80)
+    fonte = testo_campo(fonte, 120)
     nome = f"bozze/{slug}.json"; b = carica(nome, [])
     b.append({"titolo": titolo, "url": url, "fonte": fonte, "trovata": str(dt.date.today()),
               "stato": "da_rivedere", "tipo": tipo or indovina_tipo(titolo), "data": "", "riassunto": ""})
@@ -399,9 +589,11 @@ def home(riepilogo):
             '<section class="home-chiusura"><p>Informazioni chiare, fonti sempre consultabili.</p><a href="comuni.html">Esplora i comuni <span aria-hidden="true">→</span></a></section>')
 
 def genera():
+    cfg = carica("comuni.json", {"comuni": []})["comuni"]
+    valida_comuni(cfg)
     out = os.path.join(BASE, "sito"); os.makedirs(out, exist_ok=True)
-    for f in ("style.css", "logo.svg"): shutil.copy(os.path.join(BASE, f), out)
-    cfg = carica("comuni.json", {"comuni": []})["comuni"]; oggi = str(dt.date.today()); riepilogo = []
+    for f in ("style.css", "logo.svg", "_headers"): shutil.copy(os.path.join(BASE, f), out)
+    oggi = str(dt.date.today()); riepilogo = []
     for c in cfg:
         d = os.path.join(out, c["slug"]); os.makedirs(d, exist_ok=True)
         ok = [a for a in carica(f"bozze/{c['slug']}.json", []) if a.get("stato") == "ok" and "Esempio" not in a.get("titolo", "")] + contenuti(c["slug"])
@@ -435,15 +627,17 @@ def genera():
     open(os.path.join(out, "comuni.html"), "w", encoding="utf-8").write(pagina("", "index.html", "Comuni", "", [("comuni.html", "Comuni", True), ("ricerca.html", "Ricerca", False)], corpo_comuni))
     open(os.path.join(out, "comuni.js"), "w", encoding="utf-8").write("""(()=>{const input=document.getElementById('filtro-comuni'),reset=document.getElementById('azzera-filtro'),cards=[...document.querySelectorAll('#elenco-comuni .cartello')],count=document.getElementById('conteggio-comuni'),empty=document.getElementById('nessun-comune');const norm=s=>s.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLocaleLowerCase('it').trim();function filter(){const q=norm(input.value);let n=0;for(const card of cards){const show=norm(card.querySelector('.nome').textContent).includes(q);card.hidden=!show;if(show)n++}count.textContent=q?`${n} comuni trovati`:`${n} comuni`;empty.hidden=n!==0}input.addEventListener('input',filter);reset.addEventListener('click',()=>{input.value='';filter();input.focus()});filter()})();""")
     open(os.path.join(out, "ricerca.html"), "w", encoding="utf-8").write(pagina("", "index.html", "Ricerca", "", [("comuni.html", "Comuni", False), ("ricerca.html", "Ricerca", True)], '<h1>Ricerca nel Varesotto</h1><p class="sottotitolo">Cerca avvisi, eventi e notizie per parola e comune.</p><form class="ricerca-generale" id="form-ricerca"><label for="q">Cosa stai cercando?</label><input id="q" type="search" placeholder="Es. incidente, ambulanza, TARI"><label for="comune">Comune</label><select id="comune"><option value="">Tutti i comuni</option>' + "".join(f'<option value="{c["slug"]}">{esc(c["nome"])}</option>' for c in cfg) + '</select><button class="home-cta" type="submit">Cerca <span aria-hidden="true">→</span></button></form><p id="esito-ricerca" class="fonte" aria-live="polite">Scrivi una parola o scegli un comune per iniziare.</p><div id="risultati-ricerca" class="elenco"></div><script src="ricerca.js"></script>'))
-    open(os.path.join(out, "ricerca.js"), "w", encoding="utf-8").write("""const form=document.getElementById('form-ricerca'),q=document.getElementById('q'),comune=document.getElementById('comune'),out=document.getElementById('risultati-ricerca'),status=document.getElementById('esito-ricerca');let rows=[];fetch('ricerca.json').then(r=>r.json()).then(d=>rows=d);form.addEventListener('submit',e=>{e.preventDefault();const term=q.value.trim().toLocaleLowerCase('it'),town=comune.value;const matches=rows.filter(x=>(!town||x.comuneSlug===town)&&(!term||x.titolo.toLocaleLowerCase('it').includes(term)||x.testo.toLocaleLowerCase('it').includes(term)));status.textContent=matches.length+' risultati';out.innerHTML=matches.map(x=>'<article class=\"avviso news\"><div><h3><a href=\"'+x.url+'\">'+x.titolo+'</a></h3><div class=\"meta\"><span>'+x.comune+'</span><span>'+x.tipo+'</span></div></div></article>').join('')||'<p>Nessun risultato. Prova un altro termine o comune.</p>'});""")
+    open(os.path.join(out, "ricerca.js"), "w", encoding="utf-8").write(RICERCA_JS)
     indice=[]
     for r in riepilogo:
         c=r["c"]
         for folder, typ in (("avvisi", "Avviso"), ("eventi", "Evento")):
             for a in [x for x in ([x for x in carica(f"bozze/{c['slug']}.json", []) if x.get("stato")=="ok"]+contenuti(c["slug"])) if (x.get("tipo")=="eventi") == (folder=="eventi")]:
-                indice.append({"comune":c["nome"],"comuneSlug":c["slug"],"tipo":typ,"titolo":a.get("titolo",""),"testo":a.get("riassunto",""),"url":a.get("url","#")})
+                voce = voce_ricerca(c.get("nome"), c.get("slug"), typ, a.get("titolo"), a.get("riassunto"), a.get("url"))
+                if voce: indice.append(voce)
         for n in r["news"]:
-            indice.append({"comune":c["nome"],"comuneSlug":c["slug"],"tipo":n.get("fonte","Notizia"),"titolo":n.get("titolo",""),"testo":"","url":n.get("url","#")})
+            voce = voce_ricerca(c.get("nome"), c.get("slug"), n.get("fonte", "Notizia"), n.get("titolo"), "", n.get("url"))
+            if voce: indice.append(voce)
     open(os.path.join(out,"ricerca.json"),"w",encoding="utf-8").write(json.dumps(indice,ensure_ascii=False))
     for c in cfg:
         d=os.path.join(out,c["slug"]);os.makedirs(d,exist_ok=True)

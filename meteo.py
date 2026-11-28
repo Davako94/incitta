@@ -48,13 +48,13 @@ def pagina_meteo(c, dm):
     if not dm: return f'<h1>Meteo a {esc(c["nome"])}</h1><p>Meteo non disponibile al momento. Riprova più tardi.</p>'
     a, h, d = dm["current"], dm["hourly"], dm["daily"]
     ora = a["time"][:13] + ":00"; i = h["time"].index(ora) if ora in h["time"] else 0
-    ore = "".join(f'<li class="ora"><b>{h["time"][k][11:16]}</b>{icona(h["weather_code"][k], h["is_day"][k], 40)}<span>{round(h["temperature_2m"][k])}°</span><small>{h["precipitation_probability"][k] or 0}%</small></li>'
+    ore = "".join(f'<li class="ora"><b>{esc(str(h["time"][k])[11:16])}</b>{icona(h["weather_code"][k], h["is_day"][k], 40)}<span>{round(h["temperature_2m"][k])}°</span><small>{round(h["precipitation_probability"][k] or 0)}%</small></li>'
                   for k in range(i, min(i + 24, len(h["time"])), 2))
-    giorni = "".join(f'<li class="giorno"><b>{GIORNI[dt.date.fromisoformat(d["time"][k]).weekday()]} {d["time"][k][8:10]}</b>{icona(d["weather_code"][k], 1, 36)}<span>{round(d["temperature_2m_min"][k])}°/{round(d["temperature_2m_max"][k])}°</span><small>pioggia {d["precipitation_probability_max"][k] or 0}%</small></li>'
+    giorni = "".join(f'<li class="giorno"><b>{GIORNI[dt.date.fromisoformat(str(d["time"][k])[:10]).weekday()]} {esc(str(d["time"][k])[8:10])}</b>{icona(d["weather_code"][k], 1, 36)}<span>{round(d["temperature_2m_min"][k])}°/{round(d["temperature_2m_max"][k])}°</span><small>pioggia {round(d["precipitation_probability_max"][k] or 0)}%</small></li>'
                      for k in range(len(d["time"])))
     return (f'<h1>Meteo a {esc(c["nome"])}</h1>'
             f'<div class="attuale">{icona(a["weather_code"], a["is_day"], 80)}<div><span class="grande">{round(a["temperature_2m"])}°</span> {DESC[tipo(a["weather_code"])]}'
-            f'<p>Percepita {round(a["apparent_temperature"])}°, vento {round(a["wind_speed_10m"])} km/h, umidità {a["relative_humidity_2m"]}%</p>'
-            f'<p>Alba {d["sunrise"][0][11:16]}, tramonto {d["sunset"][0][11:16]}</p></div></div>'
+            f'<p>Percepita {round(a["apparent_temperature"])}°, vento {round(a["wind_speed_10m"])} km/h, umidità {esc(str(a["relative_humidity_2m"]))}%</p>'
+            f'<p>Alba {esc(str(d["sunrise"][0])[11:16])}, tramonto {esc(str(d["sunset"][0])[11:16])}</p></div></div>'
             f'<h2>Prossime ore</h2><ul class="ore">{ore}</ul><h2>Prossimi giorni</h2><ul class="giorni">{giorni}</ul>'
-            f'<p class="fonte">Aggiornato alle {a["time"][11:16]}. <a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a></p>')
+            f'<p class="fonte">Aggiornato alle {esc(str(a["time"])[11:16])}. <a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a></p>')
