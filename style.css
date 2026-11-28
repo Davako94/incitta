@@ -1,0 +1,101 @@
+:root{--blu:#0E4FA3;--blu-scuro:#0A3470;--giallo:#FFC62B;--carta:#F3F6FA;--sup:#fff;--testo:#1D232B;--tenue:#56616F;--bordo:#D3DBE6;--verde:#1F8A5B;--link:#0E4FA3}
+@media(prefers-color-scheme:dark){:root{--carta:#11151B;--sup:#1A2029;--testo:#E8ECF2;--tenue:#A5B0BE;--bordo:#2C3440;--link:#7DB2FF;--verde:#3DBE87}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--carta);color:var(--testo)}
+a{color:var(--link)}
+a:focus-visible{outline:3px solid var(--giallo);outline-offset:2px}
+.salta{position:absolute;left:-999px}
+.salta:focus{left:8px;top:8px;background:var(--giallo);color:#000;padding:8px 12px;z-index:10}
+.testata{background:var(--blu);position:sticky;top:0;z-index:5}
+.barra{max-width:880px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}
+.marchio{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-size:1.4rem;letter-spacing:-.02em}
+.marchio img{width:38px;height:38px;display:block}
+.testata nav{display:flex;gap:4px}
+.testata nav a{color:#fff;text-decoration:none;padding:8px 12px;border-radius:6px;font-weight:600}
+.testata nav a:hover{background:rgba(255,255,255,.14)}
+.testata nav a[aria-current=page]{background:rgba(255,255,255,.22)}
+main{max-width:880px;margin:0 auto;padding:22px 16px 48px}
+h1{font-size:clamp(1.9rem,5vw,2.7rem);line-height:1.1;letter-spacing:-.03em;font-weight:800;margin:6px 0 6px}
+.sottotitolo{margin:0 0 22px;color:var(--tenue);max-width:60ch}
+h2{font-size:1.3rem;letter-spacing:-.01em;margin:30px 0 12px}
+.urgente{background:var(--giallo);color:#1A1A1A;border:3px solid #1A1A1A;border-radius:8px;padding:14px 16px;margin:0 0 8px}
+.urgente h2{margin:0 0 4px;font-size:1.15rem}
+.urgente p{margin:0 0 4px}
+.urgente a{color:#1A1A1A;font-weight:700}
+.elenco{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.avviso{display:grid;grid-template-columns:64px 1fr;gap:14px;background:var(--sup);border:1px solid var(--bordo);border-left:8px solid var(--cat,var(--blu));border-radius:6px;padding:12px 14px}
+.data{text-align:center;line-height:1;padding-top:3px}
+.data b{display:block;font-size:1.9rem;font-weight:800;letter-spacing:-.03em}
+.data span{font-size:.85rem;color:var(--tenue)}
+.avviso h3{margin:0 0 4px;font-size:1.08rem;line-height:1.3}
+.avviso p{margin:0 0 8px}
+.meta{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.9rem;color:var(--tenue)}
+.tipo{font-weight:700;color:var(--testo)}
+.tipo::before{content:"";display:inline-block;width:.7em;height:.7em;margin-right:6px;border-radius:2px;background:var(--cat)}
+.lavori{--cat:#E3A400}
+.ordinanze{--cat:var(--blu)}
+.eventi{--cat:var(--verde)}
+.bandi{--cat:#B5471E}
+.filtri{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.filtri a{padding:6px 14px;border:1px solid var(--bordo);border-radius:999px;background:var(--sup);text-decoration:none;font-weight:600;color:var(--testo)}
+.filtri a[aria-current=true]{background:var(--blu);border-color:var(--blu);color:#fff}
+.altri{margin-top:18px}
+.nota{background:var(--sup);border:1px dashed var(--tenue);border-radius:6px;padding:8px 12px;font-size:.9rem;color:var(--tenue);margin:0 0 18px}
+.piede{background:var(--blu-scuro);color:#D9E4F5;padding:26px 16px;font-size:.92rem}
+.piede div{max-width:880px;margin:0 auto}
+.piede p{margin:0 0 8px;max-width:70ch}
+.piede a{color:#fff}
+@media(max-width:520px){.avviso{grid-template-columns:52px 1fr;gap:10px}}
+.luogo{font-weight:600;font-size:1rem;margin-left:8px;opacity:.9}
+.meteo ul,.rifiuti ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.meteo li,.rifiuti li{background:var(--sup);border:1px solid var(--bordo);border-radius:6px;padding:8px 12px}
+.fonte{font-size:.85rem;color:var(--tenue);margin:6px 0 0}
+.scelta{display:grid;gap:10px;list-style:none;padding:0}
+.scelta a{display:block;padding:14px 16px;background:var(--sup);border:1px solid var(--bordo);border-left:8px solid var(--blu);border-radius:6px;font-weight:700;font-size:1.15rem;text-decoration:none}
+.meteo-card{display:flex;gap:14px;align-items:center;background:var(--sup);border:1px solid var(--bordo);border-left:8px solid var(--blu);border-radius:6px;padding:12px 14px;color:inherit;text-decoration:none}
+.meteo-card small{color:var(--tenue)}
+.meteo-card b{font-size:1.6rem}
+.attuale{display:flex;gap:18px;align-items:center;background:var(--sup);border:1px solid var(--bordo);border-radius:8px;padding:16px;flex-wrap:wrap}
+.attuale .grande{font-size:3rem;font-weight:800;letter-spacing:-.03em;line-height:1}
+.attuale p{margin:2px 0;color:var(--tenue)}
+.ore{list-style:none;margin:0;padding:0 0 8px;display:flex;gap:8px;overflow-x:auto}
+.ora,.giorno{background:var(--sup);border:1px solid var(--bordo);border-radius:6px;padding:8px;display:grid;gap:2px;justify-items:center;text-align:center}
+.ora{min-width:70px}
+.giorni{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.giorno{grid-template-columns:80px 40px 1fr auto;align-items:center;justify-items:start;text-align:left}
+.bottone{display:inline-block;background:var(--blu);color:#fff;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:6px}
+.viabilita{--cat:#C0392B}
+.legale{max-width:68ch}
+.notizia{--cat:#6B7280;background:var(--sup);border:1px solid var(--bordo);border-left:8px solid var(--cat);border-radius:6px;padding:12px 14px}
+.notizia h3{margin:0 0 6px;font-size:1.08rem;line-height:1.3}
+.testata nav{flex-wrap:wrap}
+.avviso.news{--cat:#6B7280}
+.avviso.news h3 a{color:var(--testo);text-decoration:none}
+.avviso.news h3 a:hover{text-decoration:underline}
+.hero{padding:6px 0 4px}
+.hero h1{font-size:clamp(2.1rem,6vw,3.3rem)}
+.cartelli{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
+.cartello{display:block;background:var(--blu);border-radius:14px;padding:6px;color:#fff;text-decoration:none;box-shadow:0 3px 0 var(--blu-scuro)}
+.cartello:hover{background:var(--blu-scuro)}
+.cartello>div{border:3px solid #fff;border-radius:9px;padding:14px 16px;display:grid;gap:8px}
+.cartello .riga{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cartello .nome{font-size:1.65rem;font-weight:800;letter-spacing:-.02em}
+.cartello .mini{display:flex;align-items:center;gap:10px;background:#fff;color:#1D232B;border-radius:6px;padding:6px 10px}
+.cartello .conta{margin:0;font-size:.92rem}
+.cartello .ultima{margin:0;font-size:.88rem;opacity:.9;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cosa{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.cosa li{background:var(--sup);border:1px solid var(--bordo);border-radius:8px;padding:12px;display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:center}
+.cosa b{display:block}
+.cosa span{color:var(--tenue);font-size:.92rem}
+.come{margin:0;padding-left:20px;display:grid;gap:6px;max-width:68ch}
+.cartello[hidden]{display:none!important}
+.marchio img{width:38px;height:38px;object-fit:contain}
+.ricerca-comuni{display:grid;grid-template-columns:auto minmax(180px,1fr) auto auto;align-items:center;gap:8px 12px;position:sticky;top:72px;z-index:4;padding:12px 14px;margin:0 0 18px;background:var(--carta);border:1px solid var(--bordo);border-radius:10px;box-shadow:0 4px 14px rgba(10,52,112,.08)}
+.ricerca-comuni label{font-weight:700}
+.ricerca-comuni input{width:100%;padding:10px 12px;border:1px solid var(--bordo);border-radius:7px;background:var(--sup);color:var(--testo);font:inherit}
+.azzera-filtro{padding:9px 12px;border:1px solid var(--blu);border-radius:7px;background:var(--sup);color:var(--blu);font:inherit;font-weight:700;cursor:pointer}
+.azzera-filtro:hover{background:var(--blu);color:#fff}
+.ricerca-comuni input{min-width:0}.conteggio-comuni{font-size:.88rem;color:var(--tenue);white-space:nowrap}
+.cartelli{scroll-margin-top:150px}
+@media(max-width:600px){.ricerca-comuni{grid-template-columns:1fr 1fr;top:70px}.ricerca-comuni label,.ricerca-comuni input{grid-column:1/-1}.conteggio-comuni{white-space:normal}}
